@@ -4,6 +4,8 @@ Explore Beyond the Surface.
 
 가상 연구 조직에 참여해 TCP, DNS, ARP, HTTP를 직접 실험하는 한국어 학습 플랫폼이다. Next.js App Router, React, TypeScript, Tailwind CSS, SVG를 사용한다.
 
+[개인 학습 커리큘럼](docs/CURRICULUM.md)에서 첫 수업과 15개 레벨의 학습 계획을 확인할 수 있다.
+
 ## 실행
 
 Node.js 26.5.0과 npm 11.17.0에서 검증했다. 처음 설치할 때 프로젝트 루트에서 npm ci를 실행한다.
