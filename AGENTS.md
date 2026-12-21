@@ -20,7 +20,7 @@ IT 입문자가 기술의 동작을 직접 관찰하는 한국어 학습 플랫�
 4. TypeScript strict를 유지한다. 콘텐츠와 페이지, 시뮬레이션 규칙과 시각화를 분리한다. 실험은 브라우저 내부에서만 수행한다. 개인정보 추적을 금지하며 학습 등급을 실제 권한 검사에 사용하지 않는다.
 5. npm run typecheck와 npm run build를 실행하고 해당 기능의 정상 및 예외 경로를 확인한다. 실행하지 못한 검증과 실패한 검증을 명시한다.
 6. 변경 파일과 이유, 실행 명령, 결과를 설명한다. 초보자가 입력부터 화면 갱신까지 따라갈 수 있게 관련 개념을 설명한다. 개발 기록과 영향받은 문서를 갱신한다.
-7. 개발자 확인 전에 다음 단계로 넘어가지 않는다. Git 커밋과 배포는 각각 별도 승인 후 진행한다.
+7. 개발자 확인 전에 다음 단계로 넘어가지 않는다. 승인된 작업의 로컬 브랜치와 커밋은 아래 기준에 따라 자율 관리한다.
 
 ## 문서 기준
 
@@ -28,7 +28,7 @@ IT 입문자가 기술의 동작을 직접 관찰하는 한국어 학습 플랫�
 - docs/ARCHITECTURE.md에서 현재 구조와 향후 데이터 흐름을 구분한다.
 - docs/ROADMAP.md는 단계와 완료 여부, docs/DEV_LOG.md는 결정과 검증 이력을 관리한다.
 - README.md에는 재현 가능한 실행 절차와 현재 구현 범위를 기록한다.
-- docs/DESIGN_SYSTEM.md는 디자인 단계에서 작성한다. 생성 전에는 디자인 제안을 확정값으로 취급하지 않는다.
+- docs/DESIGN_SYSTEM.md는 승인된 시각 기준과 구현 범위를 관리한다. docs/MVP_SCOPE.md는 MVP 1.0 작업 지시 원문이다.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 
@@ -37,3 +37,11 @@ IT 입문자가 기술의 동작을 직접 관찰하는 한국어 학습 플랫�
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Git 작업 방식
+
+- 시작 전에 git status -sb와 git branch -vv로 작업 트리와 기준 브랜치를 확인한다. 기존 사용자 변경은 요청 범위에 속할 때만 포함한다.
+- main을 안정 기준으로 유지한다. 작업별로 feat/, fix/, docs/, chore/ 아래에 짧은 영문 이름을 붙인다. 진행 중인 작업을 이어갈 때는 같은 브랜치를 쓴다.
+- 관련 파일이나 변경 부분만 스테이징하고 git diff --cached --check와 스테이징 내용을 확인한다. 비밀값과 빌드 산출물은 제외한다.
+- 한 커밋에 한 가지 목적을 담고 feat(scope), fix(scope), test(scope), docs(scope) 등 Conventional Commits 형식으로 작성한다. 검증 결과, 브랜치와 커밋을 보고한다.
+- main 병합, 원격 푸시, 배포, 이력 재작성과 브랜치 삭제는 명시적으로 요청받았을 때만 진행한다.

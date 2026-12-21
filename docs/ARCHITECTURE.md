@@ -1,31 +1,24 @@
-# 아키텍처
+# MVP 1.0 구조
 
-## Phase 01 현재 구조
+## 화면과 데이터
 
-브라우저에서 / 요청 → Next.js App Router → src/app/layout.tsx의 children에 src/app/page.tsx를 배치 → HTML과 CSS 응답.
+- src/app/layout.tsx는 로컬 폰트, Provider, 공통 탐색을 모든 페이지에 적용한다. page.tsx와 components/Crystal.tsx는 홈과 결정체를 서버에서 렌더링한다.
+- src/app/[...path]/page.tsx는 generateStaticParams로 경로를 열거한다. 정적 목록과 미션의 slug를 조합하며 없는 문서는 notFound로 처리한다.
+- src/content/lab.ts는 연구 분야, 경로, 미션, 용어의 기준이다. Mission은 Shard 설명, Experiment 과제, Assessment 질문과 통과 기준을 연결한다. 실험과 평가는 미션 slug로 식별한다. 새 실험을 추가할 때 과제 인덱스와 실험 결과의 대응을 유지한다.
+- Workspace는 등록, 대시보드, 기록과 탐색을, Learning은 미션 설명, 실습, 채점과 통합 여정을 담당한다. props로 전달한 미션 정의를 공통 화면에 렌더링한다.
 
-- layout.tsx는 한국어 문서와 메타데이터를 정의하고 globals.css를 불러온다. children은 하위 페이지를 전달받는 React prop이다.
-- page.tsx는 실행을 확인할 문구만 렌더링하는 서버 컴포넌트다. 클라이언트 상태나 저장소를 사용하지 않는다.
-- globals.css에서 Tailwind를 가져오고 next.config.ts의 Turbopack 로더가 CSS를 처리한다.
-- tsconfig.json은 strict 검사를 활성화하고 @/ 경로를 src/에 연결한다. npm run typecheck는 먼저 Next.js의 경로 타입을 생성해 LayoutProps를 해석할 수 있게 한다.
+## 상태 변화
 
-## 예약한 폴더
+실험 입력 → features/tcp.ts의 advance 또는 models.ts의 교육 모델 → Experiments의 React 상태와 완료 콜백 → features/progress.ts의 update → components/store.tsx의 save → 화면과 저장소 갱신.
 
-| 경로 | 향후 역할 |
-| --- | --- |
-| public/ | URL로 직접 제공할 정적 파일 |
-| src/components/ | 여러 화면에 공통인 UI |
-| src/features/ | 기능별 로직, 전용 컴포넌트, 훅과 테스트 |
-| src/content/ | 한국어 설명, 미션 정의, 평가 문항 |
-| src/lib/ | 저장소 접근 등 공통 처리 |
-| src/types/ | 여러 기능이 공유하는 타입 |
+TCP는 한 단계에서 패킷 하나의 송수신 결과를 적용한다. SYN 수신 후 서버가 응답을 준비하고 SYN-ACK 수신 후 클라이언트는 연결 상태가 된다. 마지막 ACK 손실 시 서버의 SYN-ACK 재전송을 통해 ACK을 다시 유도한다. 유실 다음 단계에 가상 타이머 만료를 처리한다. 양쪽의 개별 타이머와 운영체제별 백오프 대신 공통 한도를 쓴다. 재생 속도는 관찰용이며 페이지 이동 시 interval을 정리한다.
 
-빈 폴더는 .gitkeep으로 유지한다. 기능 내부에서만 쓰는 타입은 해당 기능과 함께 관리한다.
+DNS는 캐시 적중과 전체 조회, NXDOMAIN을 비교한다. 음수 캐시와 위임 캐시의 세부 동작은 생략한다. ARP는 하나의 IPv4 /24 이더넷 링크와 기본 게이트웨이를 가정한다. HTTP는 정해진 경로와 메서드로만 응답을 계산한다. 외부 통신이 없다.
 
-## 이후 설계
+## 기록과 성취
 
-사용자 입력 → React 훅 → 순수 TypeScript 상태 전이 함수 → React 상태 갱신 → SVG와 한국어 설명을 함께 갱신한다. TCP 양쪽 상태를 분리해 마지막 ACK 유실을 표현한다. 실험은 외부 요청 없이 진행한다.
+브라우저가 마운트된 후 shard-lab:profile:v1을 읽는다. restore가 버전과 타입, 과제 범위를 검사한다. 손상 기록은 등록 전 상태로 안내하고, 쓰기 실패 시 메모리에 유지한다. 외부 탭의 저장 변경은 storage 이벤트로 반영한다. 동시에 여러 탭에서 쓴 결과의 병합은 지원하지 않는다.
 
-실험 기록과 평가 결과 → 미션 완료 조건 검사 → 미션 ID별 최초 보상 기록 → 누적 XP와 레벨 계산. 승급은 학습 조건으로 별도 판정한다.
+수락 시 과제 목록과 최고점(-1은 미응시)을 만든다. 과제를 모두 마치고 80점 이상이면 완료된다. 전체 완료 미션의 보상 합이 XP이고 100 XP마다 레벨이 오른다. TCP 완료는 C02, 네 미션 완료는 C03이다. 업적 9개는 매번 원본 기록에서 계산한다. 보상 변경은 기존 사용자의 파생 총점에도 영향을 준다. 활동은 최근 300건만 저장한다. 실험 중간 패킷과 미제출 답안은 저장하지 않는다.
 
-브라우저에서만 LocalStorage를 읽고 저장 형식과 버전을 검증한다. 로딩 중에는 최초 방문 여부를 단정하지 않는다. 가상 접근 등급은 인증이나 인가 수단으로 사용할 수 없다.
+등급은 학습용이다. 신원 확인이나 실제 인가에는 사용할 수 없다.
