@@ -1,4 +1,4 @@
-import '@fontsource-variable/space-grotesk/latin.css'
+import '@fontsource-variable/space-grotesk'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import 'pretendard/dist/web/variable/pretendardvariable.css'
 import './globals.css'
