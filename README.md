@@ -30,3 +30,7 @@ npm run dev -- --hostname 127.0.0.1
 | npm start | 빌드 후 서버 실행. 같은 포트의 개발 서버를 먼저 종료한다. |
 
 [개발 규칙](AGENTS.md) · [최초 기획](docs/PROJECT_PLAN.md) · [MVP 요구사항](docs/MVP_SCOPE.md) · [디자인](docs/DESIGN_SYSTEM.md) · [구조](docs/ARCHITECTURE.md) · [로드맵](docs/ROADMAP.md) · [개발 일지](docs/DEV_LOG.md)
+
+## 운영 배포
+
+[GitHub](https://github.com/yongjin-lab/shard-lab)에서 검증된 변경을 main에 반영하면 Vercel Hobby가 [운영 사이트](https://shard-lab.vercel.app)를 자동 배포한다. 배포 커밋과 상태를 확인하고 운영 주소에서 등록, 미션 수락, 실험과 기록 복원을 확인한다. 브라우저별 학습 데이터는 배포로 이전되지 않는다.
