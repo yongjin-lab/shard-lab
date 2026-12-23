@@ -1,37 +1,32 @@
 # SHARD LAB
 
-> Explore Beyond the Surface.
+Explore Beyond the Surface.
 
-IT 입문자가 기술의 내부 동작을 한국어로 탐색하고 실험하는 학습 플랫폼을 목표로 한다.
+가상 연구 조직에 참여해 TCP, DNS, ARP, HTTP를 직접 실험하는 한국어 학습 플랫폼이다. Next.js App Router, React, TypeScript, Tailwind CSS, SVG를 사용한다.
 
-## 현재 상태
+[개인 학습 커리큘럼](docs/CURRICULUM.md)에서 첫 수업과 15개 레벨의 학습 계획을 확인할 수 있다.
 
-Phase 01 Foundation. 루트 경로에는 **SHARD LAB · 개발 환경 확인**만 표시한다. 홈 디자인, 프로필, 미션, XP, TCP 실험은 이후 단계에서 개발한다.
+## 실행
 
-## 로컬 실행
-
-검증 환경은 macOS arm64, Node.js 26.5.0, npm 11.17.0이다. 프로젝트 루트에서 실행한다.
-
-새로 복사한 환경에 node_modules가 없을 때만 먼저 `npm ci`로 잠금 파일에 기록된 의존성을 설치한다.
+Node.js 26.5.0과 npm 11.17.0에서 검증했다. 처음 설치할 때 프로젝트 루트에서 npm ci를 실행한다.
 
 ```sh
 npm run dev -- --hostname 127.0.0.1
 ```
 
-[로컬 페이지](http://127.0.0.1:3000)를 연다. 다른 포트가 표시되면 터미널의 Local 주소를 사용한다. Ctrl+C로 종료한다.
+[홈](http://localhost:3000)에서 연구 프로그램 참여를 선택한다. 코드네임으로 등록하고 미션을 수락한 뒤 모든 실험 과제를 마치면 평가가 열린다. 기록 없이 체험하려면 [미션 목록](http://localhost:3000/missions)에서 학습 미리보기를 선택한다. [디자인 미리보기](http://localhost:3000/design-system)도 제공한다.
+
+브라우저의 주소별 LocalStorage에 한 프로필을 저장한다. localhost와 127.0.0.1은 서로 다른 저장 공간을 사용한다. 브라우저 데이터 삭제 시 기록이 사라진다. 실제 인증이나 서버 동기화는 없다.
+
+## 검증
 
 | 명령 | 역할 |
 | --- | --- |
-| npm run typecheck | 경로 타입 생성 및 TypeScript 검사 |
-| npm run build | 프로덕션 빌드 및 정적 페이지 생성 |
-| npm start | 빌드 결과를 로컬에서 실행 |
+| npm run typecheck | 경로 타입과 TypeScript 검사 |
+| npm run lint | Biome으로 src 검사 |
+| npm test | Node 내장 러너로 TCP와 진행 조건, 교육 모델 검사 |
+| npm run test:browser | 3000번 개발 서버와 설치된 Chrome을 이용한 독립 세션 테스트 |
+| npm run build | 프로덕션 빌드 |
+| npm start | 빌드 후 서버 실행. 같은 포트의 개발 서버를 먼저 종료한다. |
 
-## 기술과 문서
-
-Next.js App Router, React, TypeScript, Tailwind CSS와 Turbopack을 사용한다. 정확한 설치 버전은 package-lock.json에서 확인한다.
-
-- [개발 규칙](AGENTS.md)
-- [기획서 원문](docs/PROJECT_PLAN.md)
-- [구조와 데이터 흐름](docs/ARCHITECTURE.md)
-- [단계별 계획](docs/ROADMAP.md)
-- [개발 일지](docs/DEV_LOG.md)
+[개발 규칙](AGENTS.md) · [최초 기획](docs/PROJECT_PLAN.md) · [MVP 요구사항](docs/MVP_SCOPE.md) · [디자인](docs/DESIGN_SYSTEM.md) · [구조](docs/ARCHITECTURE.md) · [로드맵](docs/ROADMAP.md) · [개발 일지](docs/DEV_LOG.md)

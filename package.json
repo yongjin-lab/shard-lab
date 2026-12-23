@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "biome lint src",
-    "test": "node --test tests/*.mjs"
+    "test": "node --test tests/tcp.mjs tests/progress.mjs",
+    "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",
@@ -27,5 +28,6 @@
     "playwright-core": "^1.66.1",
     "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }
