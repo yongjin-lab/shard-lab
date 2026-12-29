@@ -1,10 +1,19 @@
-# SHARD LAB
+# SHARD LAB · 네트워크 실험실
 
-Explore Beyond the Surface.
+**마지막 확인 패킷이 사라지면 연결은 어떻게 될까요?** 가상 연구소에서 패킷을 주고받으며 네트워크가 작동하는 과정을 눈으로 확인하는 한국어 학습 사이트입니다.
 
-가상 연구 조직에 참여해 TCP, DNS, ARP, HTTP를 직접 실험하는 한국어 학습 플랫폼이다. Next.js App Router, React, TypeScript, Tailwind CSS, SVG를 사용한다.
+[연구소 입장](https://shard-lab.vercel.app/) · [미션 미리보기](https://shard-lab.vercel.app/missions) · [학습 계획](docs/CURRICULUM.md)
 
-[개인 학습 커리큘럼](docs/CURRICULUM.md)에서 첫 수업과 15개 레벨의 학습 계획을 확인할 수 있다.
+## 네 가지 실험
+
+| 미션 | 관찰할 내용 |
+| --- | --- |
+| TCP | 연결 요청과 응답을 순서대로 보낸 뒤 마지막 ACK이 사라진 경우를 비교합니다. |
+| DNS | 도메인 이름으로 IP 주소를 찾는 과정을 따라갑니다. |
+| ARP | 같은 네트워크의 장치가 상대방의 MAC 주소를 찾는 과정을 살펴봅니다. |
+| HTTP | 브라우저의 요청과 서버의 응답을 짝지어 봅니다. |
+
+현재 구현된 실험은 위 네 가지입니다. 15개 레벨의 커리큘럼은 앞으로의 학습 계획입니다. [미션 내용](src/content/lab.ts)과 [TCP 상태 변화](src/features/tcp.ts)를 비교하면 실험이 화면에 반영되는 원리를 볼 수 있습니다.
 
 ## 실행
 
